@@ -14,7 +14,7 @@ Kapajira is a simple tool, that enables filing Jira tickets based on kapacitor a
           .channel(slack_channel)
         .pagerDuty()
           .serviceKey(pagerduty_key)
-    .exec('/usr/bin/kapajira', 'example-service', 'HTTP_RESPONSE_TIME_HARD_SLA')
+    .exec('/usr/bin/kapajira', 'SOME_SERVICE', 'HTTP_RESPONSE_TIME_HARD_SLA')
 
 Note the exec command which executes the kapajira script. Also for customizing the Jira tickets we pass on the service name and alert name. The content of /usr/bin/kapajira in our case is as follows:
 
