@@ -4,10 +4,9 @@ Kapajira is a simple tool, that enables filing Jira tickets based on kapacitor a
 
 
     |alert()
-        .id('HTTP_RESPONSE_TIME_HARD_SLA/{{ index .Tags "dc"}}/{{index .Tags "app"}}/{{ index .Tags "mesos_task_id" }}')
-        .message('{{ .ID }}
-    50th percentile of response time was above 2000ms for {{ index .Fields "count"}} minutes in last 5 minutes.
-    https://metrics.wikia-inc.com/dashboard/db/services-resource-stats?var-endpoint={{index .Tags "metricName"}}&var-app={{index .Tags "app"}}&var-dc={{index .Tags "dc"}}')
+        .id('HTTP_RESPONSE_TIME_HARD_SLA/SOME_DATACENTER/SOME_SERVICE/SOME_TASK_ID')
+        .message('HTTP_RESPONSE_TIME_HARD_SLA/SOME_DATACENTER/SOME_SERVICE/SOME_TASK_ID
+    50th percentile of response time was above 2000ms for {{ index .Fields "count"}} minutes in last 5 minutes.')
         .crit(lambda: "count" > 4)
         .stateChangesOnly(5m)
         .levelTag('level')
